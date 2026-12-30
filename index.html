@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f5f0">
+  <title>Mental Health Score | Student Wellness Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <span class="eyebrow">Student wellness analytics</span>
+      <h1>Mental Health <em>Score</em></h1>
+      <p>A quick read on how habits, screen time, and stress are trending —<br class="desktop-break"> modeled from your daily rhythm, not a diagnosis.</p>
+    </header>
+
+    <section class="workspace" aria-label="Mental health score predictor">
+      <form class="form-card" id="signal-form">
+        <div class="section-heading"><span>01</span><strong>Profile</strong></div>
+        <div class="field-grid profile-grid">
+          <label class="field">Age<input name="age" type="number" min="10" max="100" value="21" required><small>10–100</small></label>
+          <label class="field">Gender<select name="gender"><option>Male</option><option>Female</option></select></label>
+          <label class="field">Country<input name="country" type="text" value="India" maxlength="80" required><small>Not listed? Type it anyway.</small></label>
+        </div>
+
+        <div class="form-divider"></div>
+        <div class="section-heading"><span>02</span><strong>Academic &amp; Digital Habits</strong></div>
+        <div class="field-grid two-col">
+          <label class="field">Academic level<select name="academic_level"><option>High School</option><option>Undergraduate</option><option selected>Graduate</option></select></label>
+          <label class="field">Most-used platform<select name="most_used_platform"><option>Facebook</option><option>LinkedIn</option><option selected>Instagram</option><option>Snapchat</option><option>Twitter</option><option>YouTube</option><option>TikTok</option><option>LINE</option><option>KakaoTalk</option><option>VKontakte</option><option>WhatsApp</option><option>WeChat</option></select></label>
+          <label class="field">Primary purpose<select name="purpose_of_use"><option>Networking</option><option selected>Education</option><option>Entertainment</option><option>News</option></select></label>
+          <label class="field">Avg. daily screen time<span class="input-unit"><input name="avg_daily_usage_hours" type="number" min="0" max="24" step="0.1" value="5" required><span>hrs</span></span></label>
+          <label class="field">Daily phone unlocks<input name="daily_unlocks" type="number" min="0" max="2000" value="60" required></label>
+        </div>
+
+        <div class="form-divider"></div>
+        <div class="section-heading"><span>03</span><strong>Lifestyle &amp; Stress</strong></div>
+        <div class="field-grid three-col lifestyle-grid">
+          <label class="field">Study hours / day<span class="input-unit"><input name="study_hours" type="number" min="0" max="24" step="0.1" value="2" required><span>hrs</span></span></label>
+          <label class="field">Physical activity / day<span class="input-unit"><input name="physical_activity_hours" type="number" min="0" max="24" step="0.1" value="1" required><span>hrs</span></span></label>
+          <label class="field">Sleep / night<span class="input-unit"><input name="sleep_hours_per_night" type="number" min="0" max="24" step="0.1" value="7" required><span>hrs</span></span></label>
+        </div>
+        <fieldset class="stress-fieldset">
+          <legend>Perceived stress level</legend>
+          <div class="stress-options">
+            <label><input type="radio" name="stress_level" value="Low"><span>Low</span></label>
+            <label><input type="radio" name="stress_level" value="Medium" checked><span>Medium</span></label>
+            <label><input type="radio" name="stress_level" value="High"><span>High</span></label>
+            <label><input type="radio" name="stress_level" value="Very High"><span>Very High</span></label>
+          </div>
+        </fieldset>
+        <div class="form-actions"><button class="primary-button" type="submit" id="submit-button">Get my score</button><p class="form-error" id="form-error" role="alert"></p></div>
+      </form>
+
+      <aside class="result-card" aria-live="polite">
+        <div class="gauge-wrap" aria-hidden="true">
+          <svg class="gauge" viewBox="0 0 200 145" role="img">
+            <defs><linearGradient id="score-gradient" x1="0" x2="1"><stop offset="0%" stop-color="#ed5b59"/><stop offset="52%" stop-color="#f0bb42"/><stop offset="100%" stop-color="#63a77e"/></linearGradient></defs>
+            <path class="gauge-track" d="M 25 125 A 75 75 0 0 1 175 125"/>
+            <path class="gauge-arc" d="M 25 125 A 75 75 0 0 1 175 125"/>
+            <g class="gauge-ticks"><path d="M25 125h10"/><path d="M39 87l8 5"/><path d="M68 59l5 9"/><path d="M100 50v11"/><path d="M132 59l-5 9"/><path d="M161 87l-8 5"/><path d="M175 125h-10"/></g>
+            <circle id="gauge-dot" cx="100" cy="125" r="5"/>
+          </svg>
+        </div>
+        <div class="score-line"><strong id="score-value">—</strong><span>/10</span></div>
+        <h2 class="signal-label" id="signal-label">Your score, at a glance</h2>
+        <p class="result-copy" id="result-copy">Fill in your daily rhythm to see your personalized wellness score.</p>
+        <button class="secondary-button" type="button" id="reset-button">Run another read</button>
+      </aside>
+    </section>
+
+    <footer class="page-footer">
+      <p>Built for informational purposes only — this is not a clinical assessment. If you’re struggling, please talk to someone you trust.</p>
+      <small>© 2026 Mental Health Score · Student wellness project</small>
+    </footer>
+  </main>
+  <script src="/assets/script.js" defer></script>
+</body>
+</html>
